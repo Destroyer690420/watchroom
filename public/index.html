@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch videos together in sync with a friend — no accounts, no uploads, just a shared room.">
+  <title>watchroom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="landing">
+    <h1>watchroom</h1>
+
+    <div class="actions">
+      <div class="join-group">
+        <input type="text" id="room-input" placeholder="room id" maxlength="6" autocomplete="off" spellcheck="false">
+        <button id="join-btn">join</button>
+      </div>
+
+      <span class="divider">or</span>
+
+      <button id="create-btn">create room</button>
+    </div>
+
+    <p class="error-msg" id="error-msg"></p>
+  </div>
+
+  <script>
+    const roomInput = document.getElementById('room-input');
+    const joinBtn = document.getElementById('join-btn');
+    const createBtn = document.getElementById('create-btn');
+    const errorMsg = document.getElementById('error-msg');
+
+    // Show error from URL params (e.g. ?error=full)
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error');
+    if (error === 'full') {
+      errorMsg.textContent = 'that room is full.';
+    } else if (error === 'notfound') {
+      errorMsg.textContent = 'room not found.';
+    }
+
+    // Generate random 6-char alphanumeric ID
+    function generateRoomId() {
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      let id = '';
+      for (let i = 0; i < 6; i++) {
+        id += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return id;
+    }
+
+    // Navigate to room
+    function goToRoom(id) {
+      window.location.href = `/room.html?id=${id}`;
+    }
+
+    createBtn.addEventListener('click', () => {
+      goToRoom(generateRoomId());
+    });
+
+    joinBtn.addEventListener('click', () => {
+      const id = roomInput.value.trim().toLowerCase();
+      if (!id) {
+        errorMsg.textContent = 'enter a room id.';
+        return;
+      }
+      if (!/^[a-z0-9]{6}$/.test(id)) {
+        errorMsg.textContent = 'room id must be 6 alphanumeric characters.';
+        return;
+      }
+      goToRoom(id);
+    });
+
+    // Allow Enter key to join
+    roomInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') joinBtn.click();
+    });
+
+    // Clear error on input
+    roomInput.addEventListener('input', () => {
+      errorMsg.textContent = '';
+    });
+  </script>
+</body>
+</html>

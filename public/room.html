@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch room — synced video playback with voice chat">
+  <title>watchroom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="room">
+    <!-- Room ID -->
+    <div class="room-id" id="room-id"></div>
+
+    <!-- Connection status dot -->
+    <div class="status-dot" id="status-dot">●</div>
+
+    <!-- Video element -->
+    <video id="video" playsinline></video>
+
+    <!-- File upload prompt -->
+    <div class="upload-prompt" id="upload-prompt">
+      <div>
+        <label for="file-input" id="upload-label">select video file</label>
+        <input type="file" id="file-input" accept="video/*">
+        <p class="upload-hint" id="upload-hint">your friend will be able to watch without having the file</p>
+        <p class="video-error" id="video-error">video format not supported</p>
+      </div>
+    </div>
+
+    <!-- Upload progress bar -->
+    <div class="upload-progress hidden" id="upload-progress">
+      <div class="upload-progress-track">
+        <div class="upload-progress-bar" id="upload-progress-bar"></div>
+      </div>
+      <span class="upload-progress-text" id="upload-progress-text">uploading... 0%</span>
+    </div>
+
+    <!-- Controls overlay -->
+    <div class="controls-overlay" id="controls-overlay">
+      <div class="controls-bar" id="controls-bar">
+
+        <!-- Left: playback controls -->
+        <div class="ctrl-group">
+          <button class="ctrl-btn" id="play-btn" title="Play/Pause (Space)">▶</button>
+          <button class="ctrl-btn skip-btn" id="skip-back-btn" title="Back 10s (←)">
+            <span class="skip-icon">↺</span><span class="skip-label">10</span>
+          </button>
+          <button class="ctrl-btn skip-btn" id="skip-fwd-btn" title="Forward 10s (→)">
+            <span class="skip-label">10</span><span class="skip-icon">↻</span>
+          </button>
+        </div>
+
+        <!-- Center: seek bar -->
+        <input type="range" class="seek-bar" id="seek-bar" min="0" max="100" step="0.1" value="0">
+
+        <!-- Time display -->
+        <span class="time-display" id="time-display">0:00 / 0:00</span>
+
+        <!-- Right: extras -->
+        <div class="ctrl-group">
+          <!-- Volume -->
+          <div class="volume-wrap" id="volume-wrap">
+            <button class="ctrl-btn" id="vol-btn" title="Mute (M)">🔊</button>
+            <div class="volume-slider-wrap">
+              <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.05" value="1">
+            </div>
+          </div>
+
+          <!-- Playback speed -->
+          <button class="ctrl-btn speed-btn" id="speed-btn" title="Playback speed ([ / ])">1x</button>
+
+          <!-- Subtitles -->
+          <button class="ctrl-btn sub-btn" id="sub-btn" title="Subtitles (C)">CC</button>
+          <input type="file" id="sub-input" accept=".srt,.vtt,.ass" style="display:none">
+
+          <!-- Fullscreen -->
+          <button class="ctrl-btn" id="fullscreen-btn" title="Fullscreen (F)">⛶</button>
+
+          <!-- Mic -->
+          <button class="ctrl-btn mic-btn" id="mic-btn" title="Toggle microphone">🎙</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard shortcut toast -->
+    <div class="shortcut-toast" id="shortcut-toast"></div>
+
+    <!-- Waiting for peer message -->
+    <div class="waiting-msg hidden" id="waiting-msg">waiting for your friend...</div>
+
+    <!-- Notification popup -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Connection lost banner -->
+    <div class="conn-lost" id="conn-lost">connection lost. refresh to reconnect.</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

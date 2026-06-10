@@ -1,0 +1,537 @@
+/* ===== Reset ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Base ===== */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Landing Page ===== */
+.landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 32px;
+}
+
+.landing h1 {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: lowercase;
+}
+
+.landing .actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.landing .join-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.landing input[type="text"] {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #fff;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 6px 2px;
+  width: 180px;
+  outline: none;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+.landing input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 1px;
+}
+
+.landing button {
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 0;
+  padding: 10px 24px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+  transition: opacity 0.2s ease;
+}
+
+.landing button:hover {
+  opacity: 0.85;
+}
+
+.landing .divider {
+  font-size: 12px;
+  opacity: 0.3;
+  letter-spacing: 2px;
+}
+
+.landing .error-msg {
+  color: #ff4444;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* ===== Room Page ===== */
+.room {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.room video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Room ID label */
+.room-id {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-size: 11px;
+  opacity: 0.3;
+  z-index: 20;
+  pointer-events: none;
+  user-select: all;
+}
+
+/* Connection status dot */
+.status-dot {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 10px;
+  z-index: 20;
+  opacity: 0.7;
+  color: #666;
+  pointer-events: none;
+}
+
+.status-dot.connected {
+  color: #4f4;
+}
+
+/* ===== File Upload Prompt ===== */
+.upload-prompt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  background: #000;
+}
+
+.upload-prompt label {
+  padding: 14px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+  transition: border-color 0.2s ease;
+}
+
+.upload-prompt label:hover {
+  border-color: #fff;
+}
+
+.upload-prompt input[type="file"] {
+  display: none;
+}
+
+.upload-prompt.hidden {
+  display: none;
+}
+
+/* Video unsupported message */
+.video-error {
+  font-size: 12px;
+  color: #ff4444;
+  margin-top: 12px;
+  display: none;
+}
+
+/* Upload hint */
+.upload-hint {
+  font-size: 11px;
+  opacity: 0.3;
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* Upload progress */
+.upload-progress {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 300px;
+}
+
+.upload-progress.hidden {
+  display: none;
+}
+
+.upload-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.upload-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.upload-progress-text {
+  font-size: 11px;
+  opacity: 0.5;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Controls Overlay ===== */
+.controls-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+}
+
+.controls-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.controls-bar.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Control groups */
+.ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Control buttons */
+.ctrl-btn {
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 6px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+  position: relative;
+}
+
+.ctrl-btn:hover {
+  opacity: 0.7;
+}
+
+/* Skip buttons */
+.skip-btn {
+  font-size: 13px;
+  gap: 1px;
+  opacity: 0.85;
+}
+
+.skip-icon {
+  font-size: 16px;
+}
+
+.skip-label {
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Seek bar */
+.seek-bar {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  min-width: 80px;
+}
+
+.seek-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.seek-bar::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.seek-bar::-moz-range-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+}
+
+/* Time display */
+.time-display {
+  font-size: 11px;
+  opacity: 0.7;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 85px;
+  text-align: center;
+}
+
+/* ===== Volume Control ===== */
+.volume-wrap {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.volume-slider-wrap {
+  width: 0;
+  overflow: hidden;
+  transition: width 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.volume-wrap:hover .volume-slider-wrap,
+.volume-slider-wrap:focus-within {
+  width: 70px;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 60px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== Speed Button ===== */
+.speed-btn {
+  font-size: 12px !important;
+  font-family: 'Courier New', monospace;
+  padding: 3px 6px;
+  min-width: 30px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.speed-btn:hover {
+  opacity: 1;
+}
+
+/* ===== Subtitle Button ===== */
+.sub-btn {
+  font-size: 12px !important;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 2px;
+  opacity: 0.5;
+  letter-spacing: 0.5px;
+}
+
+.sub-btn.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Fullscreen button */
+#fullscreen-btn {
+  font-size: 20px;
+}
+
+/* Mic button */
+.mic-btn {
+  font-size: 18px;
+}
+
+.mic-btn.muted {
+  color: #ff4444;
+}
+
+/* ===== Shortcut Toast ===== */
+.shortcut-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  font-family: 'Courier New', monospace;
+  opacity: 0;
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  letter-spacing: 2px;
+}
+
+.shortcut-toast.show {
+  opacity: 0.7;
+}
+
+/* ===== Notifications ===== */
+.notification {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  opacity: 0;
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  letter-spacing: 1px;
+}
+
+.notification.show {
+  opacity: 0.6;
+}
+
+/* Waiting message */
+.waiting-msg {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.3;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.waiting-msg.hidden {
+  display: none;
+}
+
+/* Connection lost banner */
+.conn-lost {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #ff4444;
+  z-index: 30;
+  pointer-events: none;
+  display: none;
+}
+
+.conn-lost.show {
+  display: block;
+}
+
+/* ===== Subtitle Track Styling ===== */
+video::cue {
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  line-height: 1.4;
+}
